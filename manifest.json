@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StoryCompass — FFN Advanced Search",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "Stanorius Software",
   "description": "Unlimited character & pairing exclusions, 500k+/1M+ exact word counts, stat filters, sorting, hidden stories, and polite auto-pagination for FanFiction.net.",
   "permissions": ["storage"],

@@ -25,6 +25,22 @@
       .trim();
   }
 
+  function escapeRegex(str) {
+    return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  /**
+   * Matches a whole keyword or phrase on word boundaries (case-insensitive).
+   * Prevents partial substring matches like "king" inside "walking".
+   */
+  function matchesKeyword(haystack, keyword) {
+    const h = normalizeText(haystack);
+    const k = normalizeText(keyword);
+    if (!h || !k) return false;
+    const startBound = /^\w/.test(k) ? '\\b' : '(?:^|[^\\w])';
+    const endBound = /\w$/.test(k) ? '\\b' : '(?:$|[^\\w])';
+    return new RegExp(`${startBound}${escapeRegex(k)}${endBound}`, 'i').test(h);
+  }
   /**
    * Matches a user-typed character token (e.g. "Harry", "Harry P.", "Harry Potter", "Dumbledore")
    * against an FFN card character name (e.g. "Harry P.", "A. Dumbledore").
@@ -357,19 +373,19 @@
       }
     }
 
-    // Include Keywords (title + author + summary)
+    // Include Keywords (title + author + summary, whole word/phrase matching)
     if (filters.includeKeywords && filters.includeKeywords.length > 0) {
       for (const kw of filters.includeKeywords) {
-        if (!story.searchHaystack.includes(normalizeText(kw))) {
+        if (!matchesKeyword(story.searchHaystack, kw)) {
           return { match: false, reason: `Missing "${kw}"` };
         }
       }
     }
 
-    // Exclude Keywords (title + author + summary)
+    // Exclude Keywords (title + author + summary, whole word/phrase matching)
     if (filters.excludeKeywords && filters.excludeKeywords.length > 0) {
       for (const kw of filters.excludeKeywords) {
-        if (story.searchHaystack.includes(normalizeText(kw))) {
+        if (matchesKeyword(story.searchHaystack, kw)) {
           return { match: false, reason: `Excluded "${kw}"` };
         }
       }
@@ -382,6 +398,7 @@
     DEFAULT_FILTERS,
     parseNumber,
     normalizeText,
+    matchesKeyword,
     matchesCharacterName,
     matchesAnyPairing,
     parseCharactersAndPairings,
