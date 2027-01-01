@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryCompass — FFN Filter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <img src="icons/icon48.png" alt="" class="logo" />
+      <div>
+        <h1>StoryCompass</h1>
+        <p class="sub">FanFiction.net Advanced Search</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="label">Filtering on FFN</span>
+        <button id="toggle-enabled" type="button" class="btn">ON</button>
+      </div>
+      <div class="row-between" style="margin-top:8px">
+        <span class="label">Show Panel on Page</span>
+        <button id="toggle-visible" type="button" class="btn">ON</button>
+      </div>
+      <div class="row-between" style="margin-top:8px">
+        <span class="muted">Hidden stories: <strong id="hidden-count">0</strong></span>
+        <button id="clear-hidden" type="button" class="btn btn-danger">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label" style="margin-bottom:6px">Saved Presets</div>
+      <ul id="preset-list" class="preset-list"></ul>
+      <p id="preset-empty" class="muted" style="margin:4px 0 0">No saved presets yet. Save one from the panel on any FFN browse page.</p>
+    </section>
+
+    <footer class="ftr row-between">
+      <span id="dev-credit" class="muted">Stanorius Software</span>
+      <a href="https://www.fanfiction.net/book/Harry-Potter/" target="_blank" rel="noopener noreferrer">Open FF.net →</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

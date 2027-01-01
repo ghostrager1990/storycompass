@@ -1,0 +1,483 @@
+/* StoryCompass — FanFiction.net Advanced Search (scoped strictly to #sc-ffn-panel & .sc-ffn-*) */
+
+#sc-ffn-panel {
+  /* Native FanFiction.net classic light palette (default) */
+  --sc-bg: #f6f6f6;
+  --sc-header-bg: #ebebeb;
+  --sc-surface: #ffffff;
+  --sc-input: #ffffff;
+  --sc-border: #cccccc;
+  --sc-border-strong: #999999;
+  --sc-text: #222222;
+  --sc-muted: #555555;
+  --sc-accent: #333399;
+  --sc-accent-soft: #eef0fa;
+  --sc-include: #2e7d32;
+  --sc-include-soft: #edf7ed;
+  --sc-include-border: #81c784;
+  --sc-exclude: #b71c1c;
+  --sc-exclude-soft: #fdf2f2;
+  --sc-exclude-border: #e5a3a3;
+  --sc-amber: #8a5a00;
+  --sc-amber-soft: #fff8e1;
+  --sc-amber-border: #e0c36e;
+
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--sc-text);
+  background: var(--sc-bg);
+  border: 1px solid var(--sc-border);
+  border-radius: 4px;
+  padding: 0;
+  margin: 10px auto 14px;
+  box-sizing: border-box;
+  text-align: left;
+  max-width: 100%;
+}
+
+#sc-ffn-panel.sc-dark {
+  --sc-bg: #0f1219;
+  --sc-header-bg: #161b26;
+  --sc-surface: #131722;
+  --sc-input: #0b0d12;
+  --sc-border: #2a3245;
+  --sc-border-strong: #3d4862;
+  --sc-text: #f1f5f9;
+  --sc-muted: #94a3b8;
+  --sc-accent: #818cf8;
+  --sc-accent-soft: rgba(99, 102, 241, 0.16);
+  --sc-include: #34d399;
+  --sc-include-soft: rgba(16, 185, 129, 0.12);
+  --sc-include-border: rgba(52, 211, 153, 0.4);
+  --sc-exclude: #fb7185;
+  --sc-exclude-soft: rgba(244, 63, 94, 0.12);
+  --sc-exclude-border: rgba(251, 113, 133, 0.4);
+  --sc-amber: #fbbf24;
+  --sc-amber-soft: rgba(245, 158, 11, 0.14);
+  --sc-amber-border: rgba(245, 158, 11, 0.45);
+}
+
+#sc-ffn-panel *,
+#sc-ffn-panel *::before,
+#sc-ffn-panel *::after {
+  box-sizing: border-box;
+}
+
+.sc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--sc-header-bg);
+  border-bottom: 1px solid var(--sc-border);
+  border-radius: 3px 3px 0 0;
+}
+
+.sc-collapsed .sc-header {
+  border-bottom: none;
+  border-radius: 3px;
+}
+
+.sc-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--sc-accent);
+}
+
+.sc-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sc-accent);
+  display: inline-block;
+}
+
+.sc-stats {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sc-include);
+  background: var(--sc-include-soft);
+  border: 1px solid var(--sc-include-border);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+.sc-stats.sc-has-hidden {
+  color: var(--sc-amber);
+  background: var(--sc-amber-soft);
+  border-color: var(--sc-amber-border);
+}
+
+.sc-live-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--sc-muted);
+  transition: color 0.18s ease;
+}
+
+.sc-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sc-include);
+  display: inline-block;
+}
+
+.sc-live-note.is-flash {
+  color: var(--sc-include);
+  font-weight: 700;
+}
+
+.sc-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.sc-btn {
+  appearance: none;
+  border: 1px solid var(--sc-border-strong);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-btn:hover {
+  background: var(--sc-accent-soft);
+  border-color: var(--sc-accent);
+  color: var(--sc-accent);
+}
+
+.sc-btn:disabled,
+.sc-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-btn-primary {
+  background: var(--sc-accent);
+  border-color: var(--sc-accent);
+  color: #fff;
+}
+
+.sc-btn-primary:hover {
+  filter: brightness(1.08);
+  color: #fff;
+}
+
+.sc-btn-amber {
+  background: var(--sc-amber-soft);
+  border-color: var(--sc-amber-border);
+  color: var(--sc-amber);
+}
+
+.sc-btn-amber:hover {
+  background: var(--sc-amber-soft);
+  border-color: var(--sc-amber);
+  color: var(--sc-amber);
+}
+
+.sc-btn-danger {
+  background: var(--sc-exclude-soft);
+  border-color: var(--sc-exclude-border);
+  color: var(--sc-exclude);
+}
+
+.sc-btn-danger:hover {
+  background: var(--sc-exclude-soft);
+  border-color: var(--sc-exclude);
+  color: var(--sc-exclude);
+}
+
+.sc-btn-active {
+  background: var(--sc-include-soft);
+  border-color: var(--sc-include-border);
+  color: var(--sc-include);
+}
+
+.sc-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.sc-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 99999;
+  min-width: 210px;
+  max-width: 280px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--sc-border-strong);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.sc-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sc-body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sc-collapsed .sc-body {
+  display: none;
+}
+
+.sc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.sc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 780px) {
+  .sc-grid-2,
+  .sc-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sc-box {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+
+.sc-box-include {
+  border-color: var(--sc-include-border);
+}
+
+.sc-box-exclude {
+  border-color: var(--sc-exclude-border);
+  background: var(--sc-exclude-soft);
+}
+
+.sc-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+  margin-bottom: 5px;
+}
+
+.sc-box-include .sc-label {
+  color: var(--sc-include);
+}
+
+.sc-box-exclude .sc-label {
+  color: var(--sc-exclude);
+}
+
+.sc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sc-input,
+.sc-select {
+  background: var(--sc-input);
+  border: 1px solid var(--sc-border-strong);
+  border-radius: 3px;
+  color: var(--sc-text);
+  padding: 3px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  min-width: 0;
+}
+
+.sc-box-include .sc-select {
+  border-color: var(--sc-include-border);
+}
+
+.sc-box-exclude .sc-select {
+  border-color: var(--sc-exclude-border);
+}
+
+.sc-input:focus,
+.sc-select:focus {
+  border-color: var(--sc-accent);
+}
+
+.sc-input-sm {
+  width: 90px;
+}
+
+.sc-input-grow,
+.sc-select-grow {
+  flex: 1;
+}
+
+.sc-pair-slash {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--sc-muted);
+  padding: 0 2px;
+  user-select: none;
+}
+
+.sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  color: var(--sc-muted);
+  cursor: pointer;
+}
+
+.sc-chip:hover {
+  border-color: var(--sc-accent);
+  color: var(--sc-accent);
+}
+
+.sc-chip-active {
+  background: var(--sc-include-soft);
+  border-color: var(--sc-include-border);
+  color: var(--sc-include);
+}
+
+.sc-chip-rating.sc-chip-active {
+  background: var(--sc-accent-soft);
+  border-color: var(--sc-accent);
+  color: var(--sc-accent);
+}
+
+.sc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.sc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--sc-include-soft);
+  border: 1px solid var(--sc-include-border);
+  color: var(--sc-include);
+}
+
+.sc-tag-exclude {
+  background: var(--sc-surface);
+  border-color: var(--sc-exclude-border);
+  color: var(--sc-exclude);
+}
+
+.sc-tag button {
+  all: unset;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.sc-tag button:hover {
+  opacity: 1;
+}
+
+.sc-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--sc-border);
+}
+
+.sc-status-msg {
+  font-size: 11px;
+  color: var(--sc-accent);
+  font-weight: 600;
+}
+
+/* Per-card hide/unhide button injected cleanly into FFN .z-list cards */
+.sc-ffn-hidden-card {
+  display: none !important;
+}
+
+#sc-ffn-panel.sc-panel-hidden,
+body.sc-ffn-ui-hidden .sc-ffn-card-hide-btn {
+  display: none !important;
+}
+
+.sc-ffn-card-hide-btn {
+  float: right;
+  margin: 0 0 2px 8px;
+  padding: 1px 5px;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid #cccccc;
+  background: #f6f6f6;
+  color: #555555;
+  cursor: pointer;
+}
+
+.sc-ffn-card-hide-btn:hover {
+  border-color: #b71c1c;
+  color: #b71c1c;
+  background: #fdf2f2;
+}
+
+.sc-ffn-card-hide-btn.is-hidden {
+  border-color: #2e7d32;
+  color: #2e7d32;
+  background: #edf7ed;
+}
