@@ -1083,6 +1083,20 @@
 
         for (const card of newCards) {
           const imported = document.importNode(card, true);
+          // Hydrate FFN lazy-loaded cover thumbnails (`data-original` / `data-src`)
+          for (const img of imported.querySelectorAll('img[data-original], img[data-src]')) {
+            let realSrc = (
+              img.getAttribute('data-original') ||
+              img.getAttribute('data-src') ||
+              ''
+            ).trim();
+            if (realSrc.startsWith('//')) realSrc = `https:${realSrc}`;
+            if (realSrc) {
+              img.setAttribute('src', realSrc);
+              img.setAttribute('loading', 'lazy');
+              img.classList.remove('lazy');
+            }
+          }
           if (registerCard(imported) && cardParent && endAnchor.parentNode === cardParent) {
             cardParent.insertBefore(imported, endAnchor);
             addedStories += 1;
