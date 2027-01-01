@@ -481,3 +481,30 @@ body.sc-ffn-ui-hidden .sc-ffn-card-hide-btn {
   color: #2e7d32;
   background: #edf7ed;
 }
+
+/* Clean spacing & float containment for cards loaded via pagination */
+.z-list.sc-ffn-loaded-card {
+  padding: 10px 6px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #dcdcdc !important;
+  overflow: hidden !important;
+  clear: both !important;
+}
+
+.z-list.sc-ffn-loaded-card img.cimage {
+  float: left !important;
+  margin: 0 10px 4px 0 !important;
+  border: 1px solid #cccccc !important;
+  padding: 2px !important;
+  background: #ffffff !important;
+}
+
+.z-list.sc-ffn-loaded-card .z-indent {
+  overflow: hidden !important;
+  padding-left: 0 !important;
+}
+
+.z-list.sc-ffn-loaded-card .z-padtop2.xgray {
+  margin-top: 4px !important;
+  line-height: 1.45 !important;
+}

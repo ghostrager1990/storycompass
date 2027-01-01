@@ -1083,6 +1083,7 @@
 
         for (const card of newCards) {
           const imported = document.importNode(card, true);
+          imported.classList.add('sc-ffn-loaded-card');
           // Hydrate FFN lazy-loaded cover thumbnails (`data-original` / `data-src`)
           for (const img of imported.querySelectorAll('img[data-original], img[data-src]')) {
             let realSrc = (
