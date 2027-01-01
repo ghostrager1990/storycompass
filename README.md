@@ -30,7 +30,6 @@
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json`.
-   *(For permanent install, the extension includes `browser_specific_settings.gecko` and is ready to submit for free on [addons.mozilla.org](https://addons.mozilla.org/developers/).)*
 
 ## License, Privacy & Disclaimer
 - **Developer:** Stanorius Software
