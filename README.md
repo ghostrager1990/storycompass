@@ -24,6 +24,14 @@
 
 ---
 
+## 📸 Screenshots
+
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![StoryCompass Light Mode](screenshots/filter-bar-light.png) | ![StoryCompass Dark Mode](screenshots/filter-bar-dark.png) |
+
+---
+
 ## ✨ Features
 - **Exact Word Count:** Min / Max inputs + one-click presets (`Any`, `50k+`, `100k+`, `250k+`, `500k+`, `1M+`).
 - **Native Dropdown Character & Pairing Rules:** Zero-typo `<select>` dropdowns pulled directly from FF.net's fandom character list (no 2-character or 1-pairing limits). Pairings match both `A/B` and `B/A` inside `[...]` brackets.
