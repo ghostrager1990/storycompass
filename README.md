@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/Browsers-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Firefox-38bdf8?style=flat-square" alt="Supported Browsers" />
   <img src="https://img.shields.io/badge/Privacy-Zero%20Backend-34d399?style=flat-square" alt="Zero Backend" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/kjhdaopngglodkmecmklleidkcipdedn"><img src="https://img.shields.io/badge/Edge%20Add--ons-Install-0078D7?style=flat-square&logo=microsoftedge&logoColor=white" alt="Install on Microsoft Edge" /></a>
   <a href="https://github.com/ghostrager1990/storycompass/releases"><img src="https://img.shields.io/github/v/release/ghostrager1990/storycompass?style=flat-square&label=Release" alt="Latest Release" /></a>
 </p>
 
@@ -46,7 +47,10 @@
 ---
 
 ## 🚀 Install
-### Chrome / Edge / Brave
+### Microsoft Edge (Recommended — Official Store)
+**[Install StoryCompass from Microsoft Edge Add-ons →](https://microsoftedge.microsoft.com/addons/detail/kjhdaopngglodkmecmklleidkcipdedn)**
+
+### Chrome / Brave / Manual Install
 1. Download or clone this repository (or unzip the latest Release).
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Enable **Developer mode** (top right).
