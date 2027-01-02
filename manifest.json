@@ -3,7 +3,7 @@
   "name": "StoryCompass — FFN Advanced Search",
   "version": "1.0.3",
   "author": "Stanorius Software",
-  "description": "Unlimited character & pairing exclusions, 500k+/1M+ exact word counts, stat filters, sorting, hidden stories, and polite auto-pagination for FanFiction.net.",
+  "description": "Advanced FanFiction.net search: exact word counts (500k+/1M+), unlimited exclusions, stat filters, sorting & auto-pagination.",
   "permissions": ["storage"],
   "host_permissions": ["*://www.fanfiction.net/*"],
   "icons": {

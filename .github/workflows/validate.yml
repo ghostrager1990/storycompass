@@ -21,7 +21,7 @@ jobs:
           node-version: '20'
 
       - name: Validate manifest.json
-        run: node -e "const m = JSON.parse(require('fs').readFileSync('manifest.json','utf8')); if (m.manifest_version !== 3) throw new Error('Expected MV3'); console.log('Valid MV3 manifest:', m.name, m.version);"
+        run: node -e "const m = JSON.parse(require('fs').readFileSync('manifest.json','utf8')); if (m.manifest_version !== 3) throw new Error('Expected MV3'); if (m.description.length > 132) throw new Error('description exceeds 132 chars: ' + m.description.length); console.log('Valid MV3 manifest:', m.name, m.version, '(desc:', m.description.length, 'chars)');"
 
       - name: Syntax-check JavaScript files
         run: |
