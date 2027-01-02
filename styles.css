@@ -37,6 +37,7 @@
 }
 
 #sc-ffn-panel.sc-dark {
+  color-scheme: dark;
   --sc-bg: #0f1219;
   --sc-header-bg: #161b26;
   --sc-surface: #131722;
@@ -316,29 +317,43 @@
   gap: 5px;
 }
 
-.sc-input,
-.sc-select {
-  background: var(--sc-input);
+#sc-ffn-panel .sc-input,
+#sc-ffn-panel .sc-select {
+  background-color: var(--sc-input) !important;
   border: 1px solid var(--sc-border-strong);
   border-radius: 3px;
-  color: var(--sc-text);
+  color: var(--sc-text) !important;
   padding: 3px 6px;
   font-family: inherit;
   font-size: 11px;
   outline: none;
   min-width: 0;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+  height: auto !important;
 }
 
-.sc-box-include .sc-select {
+#sc-ffn-panel .sc-input::placeholder {
+  color: var(--sc-muted);
+  opacity: 0.78;
+}
+
+#sc-ffn-panel .sc-select:disabled,
+#sc-ffn-panel .sc-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#sc-ffn-panel .sc-box-include .sc-select {
   border-color: var(--sc-include-border);
 }
 
-.sc-box-exclude .sc-select {
+#sc-ffn-panel .sc-box-exclude .sc-select {
   border-color: var(--sc-exclude-border);
 }
 
-.sc-input:focus,
-.sc-select:focus {
+#sc-ffn-panel .sc-input:focus,
+#sc-ffn-panel .sc-select:focus {
   border-color: var(--sc-accent);
 }
 
